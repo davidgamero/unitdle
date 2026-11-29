@@ -197,7 +197,7 @@ export default function App() {
 
   return <div className="app-shell">
     <a href="#game" className="skip-link">Skip to game</a>
-    <header className="site-header"><a className="brand" href={import.meta.env.BASE_URL}><Beaker /><h1>unitdle<span>.</span></h1></a><div className="header-actions"><button className="icon-button" aria-label="Unit shelf" onClick={() => setDialog('reference')}><BookOpen size={20} /></button><button className="icon-button" aria-label="How to play" onClick={() => setDialog('help')}><CircleHelp size={21} /></button></div></header>
+    <header className="site-header"><a className="brand" href={import.meta.env.BASE_URL}><Beaker /><h1>unitdle<span>.</span></h1></a><div className="header-actions">{location.pathname.startsWith('/play/unitdle/') && <a className="hub-link" href="/">Games</a>}<button className="icon-button" aria-label="Unit shelf" onClick={() => setDialog('reference')}><BookOpen size={20} /></button><button className="icon-button" aria-label="How to play" onClick={() => setDialog('help')}><CircleHelp size={21} /></button></div></header>
     <main id="game" tabIndex={-1}>
       <div className="game-intro"><p>Name the unit. Five clues.</p><span className="puzzle-id">{mode === 'daily' ? `#${String(puzzleNumber(day)).padStart(3, '0')}` : '∞'}</span></div>
       <div className="mode-tabs" aria-label="Game mode"><button aria-pressed={mode === 'daily'} onClick={() => setMode('daily')}>Daily</button><button aria-pressed={mode === 'practice'} onClick={() => setMode('practice')}>Practice</button></div>

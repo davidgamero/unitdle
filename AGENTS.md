@@ -2,6 +2,9 @@
 
 - React + TypeScript + Vite. Use Node.js 22.12+ and npm. Static GitHub Pages app,
   with relative asset URLs (`base: './'`) so `/unitdle/` hosting works.
+- The installable PWA precaches the catalog, icons and app for offline daily and
+  practice play. Its service worker stays scoped to `/unitdle/`; the hub-hosted
+  `/play/unitdle/` copy uses the Games service worker and its own local saves.
 - Compact, single-column beaker-lab theme: pale paper, mint glass, green liquid
   accents, measuring marks, readable system type. No promotional eyebrows or hero
   copy. Keep labels, clues, controls, and explanations brief.
