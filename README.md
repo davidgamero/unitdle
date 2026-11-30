@@ -9,6 +9,8 @@ completed first online load caches the app, catalog and icons for daily and
 practice play after an offline restart. Bongus Games also hosts a separate
 offline copy under `/play/unitdle/`; its browser saves are separate because
 the hub and GitHub Pages use different origins.
+Hub-launched Unitdle stays in a game frame under the shared Bingus Games
+header, while the standalone site renders the same shared header component.
 
 A compact beaker-lab guessing game with **120 units** across SI, imperial,
 US customary, CGS, historical, apothecaries, astronomy, atomic physics, time,

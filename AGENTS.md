@@ -5,6 +5,10 @@
 - The installable PWA precaches the catalog, icons and app for offline daily and
   practice play. Its service worker stays scoped to `/unitdle/`; the hub-hosted
   `/play/unitdle/` copy uses the Games service worker and its own local saves.
+- `src/shared/HeaderFrame.tsx` and its CSS are the canonical shared visual
+  baseline for this site, the Games hub and the letter games. Keep Unitdle's
+  standalone build self-contained for GitHub Actions. Hide only the hosted
+  embedded copy's duplicate header; keep Help and Unit shelf in the hub menu.
 - Compact, single-column beaker-lab theme: pale paper, mint glass, green liquid
   accents, measuring marks, readable system type. No promotional eyebrows or hero
   copy. Keep labels, clues, controls, and explanations brief.

@@ -1,0 +1,4 @@
+.shared-header { --shared-header-bg: #e8efeb; --shared-header-border: #8ca69c; --shared-header-ink: #263d36; display: flex; align-items: center; gap: 8px; background: var(--shared-header-bg); color: var(--shared-header-ink); border-bottom: 2px solid var(--shared-header-border); }
+.shared-header-brand { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; }
+.shared-header-center { display: flex; align-items: center; flex: 1 1 auto; min-width: 0; }
+.shared-header-actions { display: flex; align-items: center; flex: 0 0 auto; margin-left: auto; gap: 4px; }
