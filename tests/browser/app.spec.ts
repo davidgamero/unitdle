@@ -8,6 +8,12 @@ test.beforeEach(async ({ page }) => {
   await page.goto('./');
 });
 
+test('Share game uses native sheet with the current Unitdle link', async ({ page }) => {
+  await page.evaluate(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: (data: ShareData) => { (window as Window & { shared?: ShareData }).shared = data; return Promise.resolve(); } }); });
+  await page.getByRole('button', { name: 'Share game' }).click();
+  expect(await page.evaluate(() => (window as Window & { shared?: ShareData }).shared?.url)).toBe(page.url());
+});
+
 test('daily bridge returns a spoiler-free result, with a first-party retry when storage is partitioned', async ({ page }, info) => {
   await page.context().route('https://davidgamero.github.io/unitdle/daily-progress.html', route => route.fulfill({ contentType: 'text/html', body: bridgeHtml }));
   await page.route('https://games.bingusindustries.com/', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Hub</title>' }));
